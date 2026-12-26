@@ -93,8 +93,6 @@ Vos fichiers ne quittent jamais votre navigateur. Seuls les runtimes précompil�
 
 Browser2Desk utilise et référence des projets open source (Tauri — Apache-2.0 OR MIT, serde, GitHub Actions, etc.). Leurs **textes de licence complets** sont dans l'onglet **À propos & licences** et dans le fichier `THIRD_PARTY_NOTICES.md` inclus dans chaque paquet généré. Les licences des dépendances Rust du runner sont publiées avec les runtimes (`runtimes/THIRD_PARTY_RUST.txt`).
 
-Aucune licence n'est encore définie pour le code de ce dépôt.
-
 ## Pour les curieux / contributeurs
 
 ```text
