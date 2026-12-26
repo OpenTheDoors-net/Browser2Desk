@@ -1,0 +1,4 @@
+runtimes/
+node_modules/
+runner/src-tauri/target/
+runner/src-tauri/gen/
