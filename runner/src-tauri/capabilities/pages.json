@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "pages",
+  "description": "Contrôles de fenêtre pour les pages servies par le runner (tpk://) ou distantes (mode en ligne). Aucune autre permission n'est accordée.",
+  "windows": ["main"],
+  "remote": { "urls": ["tpk://localhost/*", "http://tpk.localhost/*", "https://tpk.localhost/*", "https://*/*", "http://*/*"] },
+  "permissions": [
+    "core:window:allow-minimize", "core:window:allow-toggle-maximize", "core:window:allow-maximize",
+    "core:window:allow-unmaximize", "core:window:allow-close", "core:window:allow-start-dragging",
+    "core:window:allow-is-maximized", "core:window:allow-set-always-on-top", "core:window:allow-internal-toggle-maximize"
+  ]
+}

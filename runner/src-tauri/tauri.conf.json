@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tauri Packager Runner",
+  "mainBinaryName": "tauri-packager-runner",
+  "version": "1.0.0",
+  "identifier": "dev.tauripackager.runner",
+  "build": { "frontendDist": "../dist" },
+  "app": { "withGlobalTauri": true, "windows": [], "security": { "csp": null }, "macOSPrivateApi": true },
+  "bundle": {
+    "active": true,
+    "targets": ["appimage"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Utility",
+    "shortDescription": "Tauri Packager runner",
+    "longDescription": "Generic runner used by Tauri Packager."
+  }
+}

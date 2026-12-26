@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tauri Packager — web → application de bureau</title>
+  <meta name="description" content="Empaquetez une application web locale ou une PWA en projet Tauri (Linux, Windows, macOS), 100 % côté client.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><span class="logo">📦</span><div><b>Tauri Packager</b><small>web → bureau · 100 % client</small></div></div>
+      <nav id="nav" aria-label="Sections"></nav>
+      <div class="side-foot">Aucune donnée n’est envoyée : tout se passe dans votre navigateur.</div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><h1 id="secTitle"></h1><p id="secSub"></p></div>
+        <div class="top-actions"><span id="status" class="badge"></span><button id="btnGen" class="btn primary">🚀 Générer</button></div>
+      </header>
+      <section id="view" tabindex="-1"></section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
