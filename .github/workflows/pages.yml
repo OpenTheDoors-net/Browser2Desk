@@ -1,0 +1,102 @@
+name: Runtimes + GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  runner:
+    name: Runner ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x86_64,  os: ubuntu-22.04,     target: x86_64-unknown-linux-gnu }
+          - { name: linux-aarch64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+          - { name: windows-x86_64, os: windows-latest,  target: x86_64-pc-windows-msvc }
+          - { name: macos-aarch64, os: macos-latest,     target: aarch64-apple-darwin }
+          - { name: macos-x86_64,  os: macos-latest,     target: x86_64-apple-darwin }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Dépendances Linux
+        if: startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev patchelf file
+      - name: Compiler le runner
+        working-directory: runner/src-tauri
+        run: cargo build --release --target ${{ matrix.target }}
+      - name: Collecter le binaire
+        run: |
+          mkdir -p out/${{ matrix.name }}
+          B=runner/src-tauri/target/${{ matrix.target }}/release/browser2desk-runner
+          if [ -f "$B.exe" ]; then cp "$B.exe" out/${{ matrix.name }}/runner.exe; else cp "$B" out/${{ matrix.name }}/runner; fi
+      - uses: actions/setup-node@v4
+        if: startsWith(matrix.os, 'ubuntu')
+        with:
+          node-version: lts/*
+      - name: AppImage du runner (Linux, best effort)
+        if: startsWith(matrix.os, 'ubuntu')
+        continue-on-error: true
+        working-directory: runner
+        run: |
+          npm install
+          NO_STRIP=true npx tauri build --bundles appimage --target ${{ matrix.target }}
+          cp src-tauri/target/${{ matrix.target }}/release/bundle/appimage/*.AppImage ../out/${{ matrix.name }}/app.AppImage
+      - name: Licences des dépendances Rust (cargo-about)
+        if: matrix.name == 'linux-x86_64'
+        continue-on-error: true
+        working-directory: runner/src-tauri
+        run: |
+          cargo install cargo-about --locked
+          cargo about generate about.hbs > ../../out/THIRD_PARTY_RUST.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-${{ matrix.name }}
+          path: out
+          if-no-files-found: error
+
+  deploy:
+    needs: runner
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runtime-*
+          path: runtimes
+          merge-multiple: true
+      - name: Assembler le site
+        run: |
+          mkdir _site
+          cp -r index.html css js _site/
+          touch _site/.nojekyll
+          mv runtimes _site/runtimes
+          node scripts/make-manifest.mjs _site/runtimes "${GITHUB_SHA::7}"
+          ls -R _site/runtimes | head -40
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
