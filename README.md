@@ -3,9 +3,6 @@
 **Transformez une application web en application de bureau — directement dans votre navigateur.**
 Browser2Desk s'exécute 100 % côté client (aucun serveur, aucun compte, aucune donnée envoyée) et s'appuie sur [Tauri](https://github.com/tauri-apps/tauri).
 
-> « Browser » = tout se passe dans le navigateur · « 2Desk » = le résultat est une application de bureau.
-> Projet indépendant, non affilié à Tauri.
-
 ## À quoi ça sert
 
 Vous avez un site ou une app web (fichiers HTML/JS/CSS, ou simplement une URL) et vous voulez :
