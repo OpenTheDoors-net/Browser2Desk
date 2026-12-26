@@ -291,7 +291,7 @@ export function buildInjectJs(S, { icon = '' } = {}) {
     } : null,
   };
   const json = JSON.stringify(C).replace(/<\/(script)/gi, '<\\/$1');
-  return `// Généré par Tauri Packager — script injecté dans chaque page (cadre personnalisé + injection universelle).\n(${frameRuntime.toString()})(${json});\n`;
+  return `// Généré par Browser2Desk — script injecté dans chaque page (cadre personnalisé + injection universelle).\n(${frameRuntime.toString()})(${json});\n`;
 }
 
 // ───────────────────────── Fichiers de configuration ─────────────────────────
@@ -362,7 +362,7 @@ export function buildMainRs(S, entry = 'index.html') {
   const [r, g, b] = hex(S.backgroundColor);
   const custom = S.frameType !== 'native';
   const L = [];
-  L.push(`// Généré par Tauri Packager — modifiable librement.
+  L.push(`// Généré par Browser2Desk — modifiable librement.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::net::TcpStream;
@@ -552,7 +552,7 @@ function buildReadme(S) {
   const targets = bundleTargets(S).concat(S.linuxFlatpak ? ['flatpak'] : []);
   return `# ${S.name}
 
-Projet [Tauri](https://tauri.app) généré par **Tauri Packager**.
+Projet [Tauri](https://tauri.app) généré par **Browser2Desk**.
 
 - Mode : **${{ offline: '100 % hors ligne', auto: 'Auto (en ligne si connecté, sinon local)', online: 'En ligne (PWA)' }[S.mode]}**${isRemote(S) ? ` — ${S.url}` : ''}
 - Cadre de fenêtre : **${S.frameType === 'native' ? 'natif' : S.frameType === 'selectors' ? 'vos éléments (sélecteurs CSS)' : 'barre personnalisée (DOM)'}**

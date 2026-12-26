@@ -1,4 +1,4 @@
-// Tauri Packager — runner générique.
+// Browser2Desk — runner générique.
 // Lit une charge utile « .tpk » (configuration + fichiers web), la sert via le schéma tpk:// et ouvre la fenêtre.
 //
 // Format .tpk : "TPK1" | u32 LE longueur_manifeste | manifeste JSON | contenus des fichiers (dans l'ordre du manifeste)
@@ -183,7 +183,7 @@ fn hex_color(s: &str) -> Option<tauri::window::Color> {
     Some(tauri::window::Color((n >> 16) as u8, (n >> 8) as u8, n as u8, 255))
 }
 
-const NO_PAYLOAD: &str = "<!doctype html><meta charset=utf-8><title>Runner</title><body style='font-family:system-ui;padding:2rem'><h2>Aucune charge utile</h2><p>Ce runner doit être assemblé avec <b>Tauri Packager</b> (fichier payload.tpk manquant).</p>";
+const NO_PAYLOAD: &str = "<!doctype html><meta charset=utf-8><title>Runner</title><body style='font-family:system-ui;padding:2rem'><h2>Aucune charge utile</h2><p>Ce runner doit être assemblé avec <b>Browser2Desk</b> (fichier payload.tpk manquant).</p>";
 
 fn main() {
     let (mut cfg, mut files) = find_payload().and_then(|b| parse(&b)).unwrap_or_default();

@@ -303,7 +303,7 @@ export function noticesMarkdown() {
   const out = [
     '# Notices de licences tierces',
     '',
-    "Ce projet a été généré par *Tauri Packager*. Il s'appuie sur les projets open source ci-dessous.",
+    "Ce projet a été généré par *Browser2Desk*. Il s'appuie sur les projets open source ci-dessous.",
     'Pour la liste exhaustive des dépendances Rust/npm transitives, utilisez `cargo about` / `cargo license` et `npx license-checker`.',
     '',
   ];

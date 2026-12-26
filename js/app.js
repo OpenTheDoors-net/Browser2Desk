@@ -323,7 +323,7 @@ function viewPreview(c, sec) {
 }
 
 // ───────────────────────── Réglages & presets ─────────────────────────
-const exportSettings = (withIcon) => ({ format: 'tauri-packager-settings', version: 1, settings: { ...S }, ...(withIcon && iconSrc ? { icon: iconSrc } : {}) });
+const exportSettings = (withIcon) => ({ format: 'browser2desk-settings', version: 1, settings: { ...S }, ...(withIcon && iconSrc ? { icon: iconSrc } : {}) });
 function viewConfig(c) {
   const presets = () => lsGet('tp.presets', {});
   const list = h('div');
@@ -336,7 +336,7 @@ function viewConfig(c) {
       list.append(h('div', { class: 'row', style: 'padding:8px 0;border-bottom:1px solid var(--line)' },
         h('div', { style: 'flex:1' }, h('b', {}, name), ' ', h('span', { class: 'badge' }, p.builtin ? 'intégré' : `${Object.keys(p.settings).length} réglages`)),
         h('button', { class: 'btn sm', onclick: () => { applySettings(p.settings, { identity: !!p.withIdentity }); if (p.icon) setIcon(p.icon); toast(`Preset « ${name} » appliqué`); show('config'); } }, 'Appliquer'),
-        h('button', { class: 'btn sm', onclick: () => download(new Blob([JSON.stringify({ format: 'tauri-packager-preset', name, ...p }, null, 2)], { type: 'application/json' }), slug(name) + '.preset.json') }, 'Exporter'),
+        h('button', { class: 'btn sm', onclick: () => download(new Blob([JSON.stringify({ format: 'browser2desk-preset', name, ...p }, null, 2)], { type: 'application/json' }), slug(name) + '.preset.json') }, 'Exporter'),
         !p.builtin && h('button', { class: 'btn sm danger', onclick: () => { const x = presets(); delete x[name]; lsSet('tp.presets', x); renderList(); } }, 'Supprimer')));
     }
   };
@@ -351,8 +351,8 @@ function viewConfig(c) {
     const [f] = await pickFile('.json', false, false); if (!f) return;
     try {
       const j = JSON.parse(await f.text());
-      if (j.format === 'tauri-packager-preset') { const x = presets(); x[j.name || f.name] = { settings: j.settings, withIdentity: j.withIdentity, icon: j.icon }; lsSet('tp.presets', x); renderList(); toast('Preset importé'); }
-      else if (j.format === 'tauri-packager-settings') { applySettings(j.settings); if (j.icon) await setIcon(j.icon); toast('Réglages importés'); show('config'); }
+      if ((['browser2desk-preset', 'deskify-preset', 'tauri-packager-preset'].includes(j.format))) { const x = presets(); x[j.name || f.name] = { settings: j.settings, withIdentity: j.withIdentity, icon: j.icon }; lsSet('tp.presets', x); renderList(); toast('Preset importé'); }
+      else if ((['browser2desk-settings', 'deskify-settings', 'tauri-packager-settings'].includes(j.format))) { applySettings(j.settings); if (j.icon) await setIcon(j.icon); toast('Réglages importés'); show('config'); }
       else throw new Error('Format de fichier non reconnu');
     } catch (e) { toast(e.message, true); }
   };
@@ -360,7 +360,7 @@ function viewConfig(c) {
     h('div', { class: 'card' }, h('h3', {}, 'Réglages du projet courant'),
       h('p', { class: 'muted' }, 'Sauvegardés automatiquement dans ce navigateur. Exportez-les pour les versionner ou les partager (les fichiers de l’app ne sont pas inclus).'),
       h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: () => download(new Blob([JSON.stringify(exportSettings(true), null, 2)], { type: 'application/json' }), S.packageName + '.tauri-packager.json') }, '⬇ Exporter les réglages (.json)'),
+        h('button', { class: 'btn', onclick: () => download(new Blob([JSON.stringify(exportSettings(true), null, 2)], { type: 'application/json' }), S.packageName + '.browser2desk.json') }, '⬇ Exporter les réglages (.json)'),
         h('button', { class: 'btn', onclick: importPreset }, '⬆ Importer un .json (réglages ou preset)'),
         h('button', { class: 'btn danger', onclick: () => { if (confirm('Réinitialiser tous les réglages ?')) { applySettings(DEFAULTS); setIcon(null); show('config'); } } }, '↺ Réinitialiser'))),
     h('div', { class: 'card' }, h('h3', {}, 'Presets'),
@@ -384,7 +384,7 @@ async function generate() {
     const entries = await buildProject(S, { files, iconImg, entry });
     const root = S.packageName + '/';
     const blob = await makeZip(entries.map((e) => ({ ...e, path: root + e.path })));
-    download(blob, `${S.packageName}-tauri-project.zip`);
+    download(blob, `${S.packageName}-project.zip`);
     toast(`Projet généré (${entries.length} fichiers, ${fmtSize(blob.size)})`);
   } catch (e) { console.error(e); toast('Échec : ' + e.message, true); }
 }
@@ -467,7 +467,7 @@ function viewAbout(c) {
     h('p', {}, it.role),
     it.texts.map(([id, text]) => { const d = h('details', {}, h('summary', {}, `Texte complet — ${id}`), h('pre', { class: 'code' }, text)); return d; })));
   c.append(h('div', { class: 'wrap' },
-    h('div', { class: 'card' }, h('h3', {}, 'Tauri Packager'),
+    h('div', { class: 'card' }, h('h3', {}, 'Browser2Desk'),
       h('p', {}, 'Outil 100 % côté client qui transforme une app web (fichiers locaux ou URL) en projet de bureau basé sur ', h('a', { href: 'https://github.com/tauri-apps/tauri', target: '_blank', rel: 'noopener noreferrer' }, 'Tauri'), '.'),
       h('p', { class: 'muted' }, 'Cet outil n’embarque aucun code tiers : le ZIP, les icônes PNG/ICO/ICNS et l’interface sont écrits from scratch avec les API du navigateur. « Tauri » est une marque du Tauri Programme au sein de The Commons Conservancy ; ce projet n’est ni affilié ni approuvé par celui-ci.')),
     h('h2', {}, 'Projets open source référencés par les projets générés'),

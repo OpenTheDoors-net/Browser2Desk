@@ -1,5 +1,5 @@
 [package]
-name = "tauri-packager-runner"
+name = "browser2desk-runner"
 version = "1.0.0"
 description = "Runner Tauri générique : lit une charge utile .tpk (config + fichiers web) et ouvre la fenêtre correspondante."
 edition = "2021"
